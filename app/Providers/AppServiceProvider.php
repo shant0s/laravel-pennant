@@ -31,7 +31,13 @@ class AppServiceProvider extends ServiceProvider
 
         Feature::define('multiple-roles', fn (User $user) => (bool) $user->is_admin);
 
+        //middleare case
         Feature::define('product-analytics', function (User $user) {
+            return (bool) $user->is_admin;
+        });
+
+        //resolver case of update old function
+        Feature::define('product-supplier-info', function (User $user) {
             return (bool) $user->is_admin;
         });
     }
