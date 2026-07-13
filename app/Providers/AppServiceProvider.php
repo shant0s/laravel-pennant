@@ -30,5 +30,9 @@ class AppServiceProvider extends ServiceProvider
         Feature::define('new-url', fn (User $user) => !$user->is_admin);
 
         Feature::define('multiple-roles', fn (User $user) => (bool) $user->is_admin);
+
+        Feature::define('product-analytics', function (User $user) {
+            return (bool) $user->is_admin;
+        });
     }
 }
