@@ -2,9 +2,10 @@
 
 namespace App\Services;
 
+use App\Contracts\ProductServiceInterface;
 use App\Models\Product;
 
-class ProductResponseV1Service
+class ProductResponseV1Service implements ProductServiceInterface
 {
     public function transform(Product $product): array
     {

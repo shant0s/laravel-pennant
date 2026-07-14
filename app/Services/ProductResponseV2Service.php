@@ -2,9 +2,10 @@
 
 namespace App\Services;
 
+use App\Contracts\ProductServiceInterface;
 use App\Models\Product;
 
-class ProductResponseV2Service
+class ProductResponseV2Service implements ProductServiceInterface
 {
     public function transform(Product $product): array
     {
@@ -12,7 +13,7 @@ class ProductResponseV2Service
             'id' => $product->id,
             'name' => $product->name,
             'price' => $product->price,
-            'supplier' => $product->supplier_name,
+            'supplier_name' => $product->supplier_name,
         ];
     }
 }

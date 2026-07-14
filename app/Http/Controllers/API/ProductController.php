@@ -7,8 +7,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Pennant\Feature;
-use App\Resolvers\ProductResponseResolver;
 use App\Models\Product;
+use App\Contracts\ProductServiceInterface;
 
 class ProductController extends Controller
 {
@@ -21,12 +21,13 @@ class ProductController extends Controller
 
    
 
-    public function show(Product $product,ProductResponseResolver $resolver  ): JsonResponse 
+    
+
+    public function show( Product $product, ProductServiceInterface $service ): JsonResponse
     {
-        return response()->json(
-            $resolver
-                ->service()
-                ->transform($product)
-        );
+       
+        return response()->json([
+            'product' => $service->transform($product)
+        ]);
     }
 }

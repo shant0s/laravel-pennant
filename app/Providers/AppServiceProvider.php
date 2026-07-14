@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Pennant\Feature;
 use Tests\Feature\UserListTest;
+use App\Contracts\ProductServiceInterface;
+use App\Services\ProductResponseV1Service;
+use App\Services\ProductResponseV2Service;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -16,6 +19,14 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         //
+        $this->app->bind(
+        ProductServiceInterface::class,
+        function () {
+            return Feature::active('product-supplier-info')
+                ? app(ProductResponseV2Service::class)
+                : app(ProductResponseV1Service::class);
+        }
+    );
     }
 
     /**
