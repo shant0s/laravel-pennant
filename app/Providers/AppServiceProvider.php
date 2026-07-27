@@ -6,7 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Pennant\Feature;
-use Tests\Feature\UserListTest;
+use App\Resolvers\FeatureScopeResolver;
 use App\Contracts\ProductServiceInterface;
 use App\Services\ProductResponseV1Service;
 use App\Services\ProductResponseV2Service;
@@ -26,7 +26,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
         ProductServiceInterface::class,
         function () {
-            return Feature::active('product-supplier-info')
+            $scope = app(FeatureScopeResolver::class)
+            ->resolve('product-supplier-info');
+
+            return Feature::for($scope)->active('product-supplier-info')
                 ? app(ProductResponseV2Service::class)
                 : app(ProductResponseV1Service::class);
         }
