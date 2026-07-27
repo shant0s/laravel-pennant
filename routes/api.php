@@ -12,8 +12,8 @@ Route::get('/users', [UserController::class, 'show']);
 Route::get('/products/analytics', [ProductController::class, 'analytics'])->middleware('feature:product-analytics');
 Route::get('/products/{product}', [ProductController::class, 'show']);
 
-Route::get('/admin/features/enable/{user}/{feature}',[AdminFeatureController::class, 'enable']);
-Route::get('/admin/features/disable/{user}/{feature}',[AdminFeatureController::class, 'disable']);
+Route::get('/admin/features/enable/{organization}/{feature}',[AdminFeatureController::class, 'enable']);
+Route::get('/admin/features/disable/{organization}/{feature}',[AdminFeatureController::class, 'disable']);
 
 
 

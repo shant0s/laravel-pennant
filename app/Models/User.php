@@ -34,4 +34,9 @@ class User extends Authenticatable
     {
         return true;
     }
+
+    public function organizations()
+    {
+        return $this->hasMany(Organization::class);
+    }
 }
