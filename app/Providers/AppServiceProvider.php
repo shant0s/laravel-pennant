@@ -47,13 +47,6 @@ class AppServiceProvider extends ServiceProvider
         //Tell Pennant that product-analytics is a feature that exists and define its fallback behavior.
         Feature::define('product-analytics', fn () => false);
         Feature::define('product-supplier-info', fn () => false);
-
-        // Resolve the current organization used for feature evaluation.
-        // Get the class that knows how to find the organization.
-        $resolver = app(OrganizationScopeResolver::class);
-
-        // Configure Pennant to use Organization as the default feature scope.
-        // ask that instance to give me the current organization.
-        Feature::resolveScopeUsing(fn () => $resolver->resolve());
+       
     }
 }
