@@ -21,6 +21,13 @@ class ProductController extends Controller
 
    
 
+    public function analyticsV2(): JsonResponse
+    {
+        return response()->json([
+            'message' => 'Product analytics V2 data'
+        ]);
+    }
+
     
 
     public function show( Product $product, ProductServiceInterface $service ): JsonResponse

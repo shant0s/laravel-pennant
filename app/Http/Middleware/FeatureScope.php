@@ -10,12 +10,25 @@ use Symfony\Component\HttpFoundation\Response;
 
 class FeatureScope
 {
-    public function handle(Request $request, Closure $next, string $feature ): Response 
+    public function handle(Request $request, Closure $next, string $feature, string $mode = 'enabled' ): Response 
     {
         $scope = app(FeatureScopeResolver::class)->resolve($feature);
 
-        if (! $scope || ! Feature::for($scope)->active($feature)) {
-            abort(403, 'Feature is not enabled.');
+        
+        $active = Feature::for($scope)->active($feature);
+
+        if ($mode === 'enabled' && ! $active) {
+            return response()->json([
+                'message' => 'This feature is not available.',
+                'feature' => $feature,
+            ], 403);
+        }
+
+        if ($mode === 'disabled' && $active) {
+            return response()->json([
+                'message' => 'This route is no longer available.',
+                'feature' => $feature,
+            ], 403);
         }
 
         return $next($request);
