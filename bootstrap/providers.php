@@ -1,6 +1,11 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\FeatureServiceProvider;
+use App\Providers\TelescopeServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\FeatureServiceProvider::class,
+    AppServiceProvider::class,
+    FeatureServiceProvider::class,
+    TelescopeServiceProvider::class,
 ];

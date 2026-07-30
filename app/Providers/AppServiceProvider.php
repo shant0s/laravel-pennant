@@ -2,12 +2,17 @@
 
 namespace App\Providers;
 
-use App\Contracts\ProductServiceInterface;
-use App\Resolvers\FeatureScopeResolver;
-use App\Services\ProductResponseV1Service;
-use App\Services\ProductResponseV2Service;
+use App\Domain\Interfaces\FeatOneCreateActionInterface;
+use App\Domain\Interfaces\FeatOneServiceInterface;
+use App\Domain\Interfaces\FeatOneUpdateActionInterface;
+use App\Domain\Interfaces\StoreFeatOneRequestInterface;
+use App\Domain\Interfaces\UpdateFeatOneRequestInterface;
+use App\Domain\Services\FeatOne\FeatOneCreateAction;
+use App\Domain\Services\FeatOne\FeatOneService;
+use App\Domain\Services\FeatOne\FeatOneUpdateAction;
+use App\Http\Requests\StoreFeatOneRequest;
+use App\Http\Requests\UpdateFeatOneRequest;
 use Illuminate\Support\ServiceProvider;
-use Laravel\Pennant\Feature;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -16,20 +21,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // Required only for implementation switching (V1/V2).
-        // Even when using database-backed feature flags, the application
-        // still needs to know which implementation to resolve at runtime.
-        // $this->app->bind(
-        //     ProductServiceInterface::class,
-        //     function () {
-        //         $scope = app(FeatureScopeResolver::class)
-        //             ->resolve('product-supplier-info');
-
-        //         return Feature::for($scope)->active('product-supplier-info')
-        //             ? app(ProductResponseV2Service::class)
-        //             : app(ProductResponseV1Service::class);
-        //     }
-        // );
+        $this->app->bind(FeatOneCreateActionInterface::class, FeatOneCreateAction::class);
+        $this->app->bind(FeatOneUpdateActionInterface::class, FeatOneUpdateAction::class);
+        $this->app->bind(FeatOneServiceInterface::class, FeatOneService::class);
+        $this->app->bind(StoreFeatOneRequestInterface::class, StoreFeatOneRequest::class);
+        $this->app->bind(UpdateFeatOneRequestInterface::class, UpdateFeatOneRequest::class);
     }
 
     /**

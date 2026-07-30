@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Domain\Services\FeatOne\FeatOneCreateAction;
-use App\Domain\Services\FeatOne\FeatOneService;
-use App\Domain\Services\FeatOne\FeatOneUpdateAction;
-use App\Http\Requests\StoreFeatOneRequest;
+use App\Domain\Interfaces\FeatOneCreateActionInterface;
+use App\Domain\Interfaces\FeatOneServiceInterface;
+use App\Domain\Interfaces\FeatOneUpdateActionInterface;
+use App\Domain\Interfaces\StoreFeatOneRequestInterface;
 use App\Http\Requests\UpdateFeatOneRequest;
 use App\Models\FeatOne;
 
@@ -14,7 +14,7 @@ class FeatOneController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(FeatOneService $featOneService)
+    public function index(FeatOneServiceInterface $featOneService)
     {
         $data =  $featOneService->list();
 
@@ -34,9 +34,10 @@ class FeatOneController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreFeatOneRequest $request, FeatOneCreateAction $action)
+    public function store(StoreFeatOneRequestInterface $request, FeatOneCreateActionInterface $action)
     {
         $data = $request->validated();
+
         $action->prepare($data)
             ->execute();
 
@@ -44,21 +45,9 @@ class FeatOneController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(int $id, FeatOneService $featOneService)
-    {
-        $data = $featOneService->view($id);
-
-        return view('featone.view', [
-            'data' => $data,
-        ]);
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
-    public function edit(int $id, FeatOneService $featOneService)
+    public function edit(int $id, FeatOneServiceInterface $featOneService)
     {
         $data = $featOneService->view($id);
 
@@ -71,7 +60,7 @@ class FeatOneController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateFeatOneRequest $request, int $id, FeatOneUpdateAction $action)
+    public function update(UpdateFeatOneRequest $request, int $id, FeatOneUpdateActionInterface $action)
     {
         $data = $request->validated();
         $action->prepare($data, $id)
@@ -83,8 +72,11 @@ class FeatOneController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(FeatOne $featOne)
+    public function destroy(int $id)
     {
-        //
+        FeatOne::findOrFail($id)
+            ->delete();
+
+        return redirect()->route('feat-ones.index');
     }
 }

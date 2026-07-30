@@ -2,17 +2,22 @@
 
 namespace App\Domain\Services\FeatOne;
 
+use App\Domain\Interfaces\FeatOneUpdateActionInterface;
 use App\Models\FeatOne;
 
-class FeatOneUpdateAction
+class FeatOneUpdateAction implements FeatOneUpdateActionInterface
 {
     private array $dto = [];
 
     private int $id;
 
-    public function prepare(array $dto, int $id): self
+    public function prepare(array $dto, int $id): static
     {
-        $this->dto = $dto;
+        $this->dto = [
+            'field1' => $dto['field1'],
+            'field2' => $dto['field2'],
+        ];
+
         $this->id  = $id;
 
         return $this;

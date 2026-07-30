@@ -13,7 +13,9 @@ Route::get('/users', [UserController::class, 'index'])->name('users.index')->mid
 Route::get('/old-url', [OldUrlController::class, 'index']);
 Route::get('/new-url', [NewUrlController::class, 'index']);
 
-Route::resource('feat-ones', FeatOneController::class)->middleware('auth');
+Route::resource('feat-ones', FeatOneController::class)
+    ->except(['show'])
+    ->middleware('auth');
 // Route::get('/old-url', function (){
 //
 //    if(Feature::active('new-url')){
@@ -30,10 +32,6 @@ Route::resource('feat-ones', FeatOneController::class)->middleware('auth');
 //
 //    return redirect('/old-url');
 // });
-
-Auth::routes();
-
-Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Auth::routes();
 

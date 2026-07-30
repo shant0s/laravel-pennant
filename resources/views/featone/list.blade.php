@@ -1,5 +1,10 @@
 @extends('layouts.app')
 
+@section('custom-css')
+
+@includeIf('feat-one-v1::list.css')
+
+@endsection
 @section('content')
 <div class="container">
     <h1>Feat One</h1>
@@ -9,12 +14,13 @@
         <a href="{{ route('feat-ones.index') }}" class="btn btn-back">← Back</a>
     </div>
 
-    <table class="table" border="1">
+    <table class="table">
         <thead>
         <tr>
             <th>SN</th>
             <th>Field1</th>
             <th>Field2</th>
+            @includeIf('feat-one-v1::list.table-header')
             <th>Created At</th>
             <th>Actions</th>
         </tr>
@@ -26,9 +32,20 @@
                 <td>{{ $index + 1 }}</td>
                 <td>{{ $d->field1 }}</td>
                 <td>{{ $d->field2 }}</td>
+                @includeIf('feat-one-v1::list.table-body', [
+                    'd' => $d
+                ])
                 <td>{{ $d->created_at }}</td>
                 <td>
                     <a href="{{ route('feat-ones.edit', $d->id) }}" class="btn btn-edit">Edit</a>
+                    @includeIf('feat-one-v1::list.table-action', [
+                        'd' => $d
+                        ])
+                    <form method="POST" action="{{ route('feat-ones.destroy', $d->id) }}" class="delete-btn">
+                        @csrf
+                        @method('DELETE')
+                        <button class="btn btn-edit">Delete</button>
+                    </form>
                 </td>
             </tr>
         @empty

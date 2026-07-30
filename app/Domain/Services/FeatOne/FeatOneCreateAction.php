@@ -2,15 +2,26 @@
 
 namespace App\Domain\Services\FeatOne;
 
+use App\Domain\Interfaces\FeatOneCreateActionInterface;
 use App\Models\FeatOne;
 
-class FeatOneCreateAction
+class FeatOneCreateAction implements FeatOneCreateActionInterface
 {
-    private array $dto = [];
+    protected array $dto = [];
 
-    public function prepare(array $dto): self
+    public function setDto(array $data): static
     {
-        $this->dto = $dto;
+        $this->dto = $data;
+
+        return $this;
+    }
+
+    public function prepare(array $dto): static
+    {
+        $this->setDto([
+            'field1' => $dto['field1'],
+            'field2' => $dto['field2'],
+        ]);
 
         return $this;
     }
