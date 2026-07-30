@@ -7,7 +7,6 @@ use App\Domain\Interfaces\FeatOneServiceInterface;
 use App\Domain\Interfaces\FeatOneUpdateActionInterface;
 use App\Domain\Interfaces\StoreFeatOneRequestInterface;
 use App\Domain\Interfaces\UpdateFeatOneRequestInterface;
-use App\Models\FeatOne;
 
 class FeatOneController extends Controller
 {
@@ -72,11 +71,26 @@ class FeatOneController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(int $id)
-    {
-        FeatOne::findOrFail($id)
-            ->delete();
+    // Final State: Remove this
+    // public function destroy(int $id)
+    // {
+    //     FeatOne::findOrFail($id)
+    //         ->delete();
 
-        return redirect()->route('feat-ones.index');
+    //     return redirect()->route('feat-ones.index');
+    // }
+
+    /**
+     * Display the specified resource.
+     */
+    // Final State: Add this
+    public function show(int $id, FeatOneServiceInterface $featOneService)
+    {
+        $data = $featOneService->view($id);
+
+        // Final State: Add this
+        return view('featone.view', [
+            'data' => $data,
+        ]);
     }
 }

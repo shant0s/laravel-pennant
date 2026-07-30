@@ -27,6 +27,9 @@ class StoreFeatOneRequest extends FormRequest implements StoreFeatOneRequestInte
         return [
             'field1' => ['required'],
             'field2' => ['required'],
+            // Final State: Add this
+            'field3' => ['required'],
+            'field4' => ['required'],
         ];
     }
 

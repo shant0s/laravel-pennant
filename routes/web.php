@@ -14,24 +14,11 @@ Route::get('/old-url', [OldUrlController::class, 'index']);
 Route::get('/new-url', [NewUrlController::class, 'index']);
 
 Route::resource('feat-ones', FeatOneController::class)
-    ->except(['show'])
+// Final State: Comment this
+// ->except(['show'])
+// Final State: Add this
+    ->except(['destroy'])
     ->middleware('auth');
-// Route::get('/old-url', function (){
-//
-//    if(Feature::active('new-url')){
-//        return redirect('/new-url');
-//    }
-//
-//    return 'You are on the old url.';
-// });
-//
-// Route::get('/new-url', function (){
-//    if (Feature::active('new-url')) {
-//        return 'You are on the new url.';
-//    }
-//
-//    return redirect('/old-url');
-// });
 
 Auth::routes();
 

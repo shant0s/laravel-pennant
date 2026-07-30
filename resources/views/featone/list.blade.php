@@ -21,7 +21,14 @@
             <th>SN</th>
             <th>Field 1</th>
             <th>Field 2</th>
+            {{--
+            Final State: Remove this
             @includeIf(FeatureNames::FEAT_ONE_V1->value.'::list.table-header')
+            --}}
+            {{-- Final State: Add this  --}}
+            <th>Field 3</th>
+            <th>Field 4</th>
+
             <th>Created At</th>
             <th>Actions</th>
         </tr>
@@ -33,15 +40,28 @@
                 <td>{{ $index + 1 }}</td>
                 <td>{{ $d->field1 }}</td>
                 <td>{{ $d->field2 }}</td>
+                {{--
+                Final State: Remove this
                 @includeIf(FeatureNames::FEAT_ONE_V1->value.'::list.table-body', [
                     'd' => $d
                 ])
+                --}}
+                {{-- Final State: Add this  --}}
+                <td>{{ $d->field3 }}</td>
+                <td>{{ $d->field4 }}</td>
+
                 <td>{{ $d->created_at }}</td>
                 <td>
                     <a href="{{ route('feat-ones.edit', $d->id) }}" class="btn btn-edit">Edit</a>
+                    {{--
+                    Final State: Remove this
                     @includeIf(FeatureNames::FEAT_ONE_V1->value.'::list.table-action', [
                         'd' => $d
                         ])
+                        --}}
+                    {{-- Final State: Add this --}}
+                    <a href="{{ route('feat-ones.show', $d->id) }}" class="btn">View</a>
+                    {{-- Final State: Remove this
                     <div>
                         <form method="POST" action="{{ route('feat-ones.destroy', $d->id) }}" class="delete-btn">
                             @csrf
@@ -49,6 +69,8 @@
                             <input class="btn btn-edit" type="submit" value="Delete">
                         </form>
                     </div>
+                    --}}
+
                 </td>
             </tr>
         @empty

@@ -16,6 +16,9 @@ class FeatOneUpdateAction implements FeatOneUpdateActionInterface
         $this->dto = [
             'field1' => $dto['field1'],
             'field2' => $dto['field2'],
+            // Final State: Add this
+            'field3' => $dto['field3'],
+            'field4' => $dto['field4'],
         ];
 
         $this->id  = $id;
