@@ -42,11 +42,13 @@
                     @includeIf(FeatureNames::FEAT_ONE_V1->value.'::list.table-action', [
                         'd' => $d
                         ])
-                    <form method="POST" action="{{ route('feat-ones.destroy', $d->id) }}" class="delete-btn">
-                        @csrf
-                        @method('DELETE')
-                        <button class="btn btn-edit">Delete</button>
-                    </form>
+                    <div>
+                        <form method="POST" action="{{ route('feat-ones.destroy', $d->id) }}" class="delete-btn">
+                            @csrf
+                            @method('DELETE')
+                            <input class="btn btn-edit" type="submit" value="Delete">
+                        </form>
+                    </div>
                 </td>
             </tr>
         @empty

@@ -6,7 +6,7 @@ use App\Domain\Interfaces\FeatOneCreateActionInterface;
 use App\Domain\Interfaces\FeatOneServiceInterface;
 use App\Domain\Interfaces\FeatOneUpdateActionInterface;
 use App\Domain\Interfaces\StoreFeatOneRequestInterface;
-use App\Http\Requests\UpdateFeatOneRequest;
+use App\Domain\Interfaces\UpdateFeatOneRequestInterface;
 use App\Models\FeatOne;
 
 class FeatOneController extends Controller
@@ -60,7 +60,7 @@ class FeatOneController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateFeatOneRequest $request, int $id, FeatOneUpdateActionInterface $action)
+    public function update(UpdateFeatOneRequestInterface $request, int $id, FeatOneUpdateActionInterface $action)
     {
         $data = $request->validated();
         $action->prepare($data, $id)

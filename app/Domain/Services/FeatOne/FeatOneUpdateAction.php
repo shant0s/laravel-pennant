@@ -7,9 +7,9 @@ use App\Models\FeatOne;
 
 class FeatOneUpdateAction implements FeatOneUpdateActionInterface
 {
-    private array $dto = [];
+    protected array $dto = [];
 
-    private int $id;
+    protected int $id;
 
     public function prepare(array $dto, int $id): static
     {

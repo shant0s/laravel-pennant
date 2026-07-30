@@ -2,10 +2,12 @@
 
 namespace App\Http\Requests;
 
+use App\Domain\Interfaces\UpdateFeatOneRequestInterface;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Override;
 
-class UpdateFeatOneRequest extends FormRequest
+class UpdateFeatOneRequest extends FormRequest implements UpdateFeatOneRequestInterface
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -26,5 +28,11 @@ class UpdateFeatOneRequest extends FormRequest
             'field1' => ['required'],
             'field2' => ['required'],
         ];
+    }
+
+    #[Override]
+    public function validated($key = null, $default = null): array
+    {
+        return parent::validated($key, $default);
     }
 }

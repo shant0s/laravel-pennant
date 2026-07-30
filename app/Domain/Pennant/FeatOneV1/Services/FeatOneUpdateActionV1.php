@@ -10,6 +10,8 @@ class FeatOneUpdateActionV1 extends FeatOneUpdateAction implements FeatOneUpdate
 {
     protected array $dto = [];
 
+    protected int $id;
+
     #[Override]
     public function prepare(array $dto, int $id): static
     {
