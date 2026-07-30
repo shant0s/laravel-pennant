@@ -1,8 +1,9 @@
+@use(\App\Domain\Pennant\Constants\FeatureNames)
 @extends('layouts.app')
 
 @section('custom-css')
 
-@includeIf('feat-one-v1::list.css')
+@includeIf(FeatureNames::FEAT_ONE_V1->value.'::list.css')
 
 @endsection
 @section('content')
@@ -18,9 +19,9 @@
         <thead>
         <tr>
             <th>SN</th>
-            <th>Field1</th>
-            <th>Field2</th>
-            @includeIf('feat-one-v1::list.table-header')
+            <th>Field 1</th>
+            <th>Field 2</th>
+            @includeIf(FeatureNames::FEAT_ONE_V1->value.'::list.table-header')
             <th>Created At</th>
             <th>Actions</th>
         </tr>
@@ -32,13 +33,13 @@
                 <td>{{ $index + 1 }}</td>
                 <td>{{ $d->field1 }}</td>
                 <td>{{ $d->field2 }}</td>
-                @includeIf('feat-one-v1::list.table-body', [
+                @includeIf(FeatureNames::FEAT_ONE_V1->value.'::list.table-body', [
                     'd' => $d
                 ])
                 <td>{{ $d->created_at }}</td>
                 <td>
                     <a href="{{ route('feat-ones.edit', $d->id) }}" class="btn btn-edit">Edit</a>
-                    @includeIf('feat-one-v1::list.table-action', [
+                    @includeIf(FeatureNames::FEAT_ONE_V1->value.'::list.table-action', [
                         'd' => $d
                         ])
                     <form method="POST" action="{{ route('feat-ones.destroy', $d->id) }}" class="delete-btn">

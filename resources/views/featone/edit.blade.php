@@ -1,3 +1,4 @@
+@use(\App\Domain\Pennant\Constants\FeatureNames)
 @extends('layouts.app')
 
 @section('content')
@@ -45,7 +46,7 @@
                             </div>
                         </div>
 
-                        @includeIf('feat-one-v1::edit', [
+                        @includeIf(FeatureNames::FEAT_ONE_V1->value.'::edit', [
                             'data' => $data
                         ])
 

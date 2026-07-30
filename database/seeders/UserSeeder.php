@@ -26,6 +26,13 @@ class UserSeeder extends Seeder
                 'name'     => 'Test User',
                 'email'    => 'test@test.com',
             ]);
+
+        User::where('email', 'test1@test.com')
+            ->firstOrCreate([
+                'password' => Hash::make('password'),
+                'name'     => 'Test User 1',
+                'email'    => 'test1@test.com',
+            ]);
         // users without organization id or company id
         UserFactory::new([
             'organization_id' => null,

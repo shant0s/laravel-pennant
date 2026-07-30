@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Domain\Pennant\Constants\FeatureNames;
 use Illuminate\Database\Eloquent\Model;
 
 class FeatOne extends Model
@@ -11,7 +12,7 @@ class FeatOne extends Model
     protected $fillable = [
         'field1',
         'field2',
-        'field3', // for feat-one-v1
-        'field4', // for feat-one-v1
+        'field3', // for FeatureNames::FEAT_ONE_V1
+        'field4', // for FeatureNames::FEAT_ONE_V1
     ];
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Pennant\Requests;
+namespace App\Domain\Pennant\FeatOneV1\Requests;
 
 use App\Http\Requests\UpdateFeatOneRequest;
 

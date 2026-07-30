@@ -1,3 +1,5 @@
+@use(\App\Domain\Pennant\Constants\FeatureNames)
+
 @extends('layouts.app')
 
 @section('content')
@@ -45,7 +47,7 @@
                             </div>
                         </div>
 
-                        @includeIf('feat-one-v1::create')
+                        @includeIf(FeatureNames::FEAT_ONE_V1->value.'::create')
 
                         <div class="mb-0 row">
                             <div class="col-md-6 offset-md-4">

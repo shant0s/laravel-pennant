@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Laravel\Pennant\Feature;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,12 +26,15 @@ class ControllerOverrideMiddleware
                 // Resolve the feature name (enum value) to its directory name
                 $file = app_path('Domain/Pennant/'.Str::studly($featureName).'/FeatName.php');
 
+                if (!File::exists($file)) {
+                    continue;
+                }
                 $config            = require $file;
                 $featureName       = $config['feature'];
                 $folder            = $config['path'] ?? $config['folder'];
                 $overrideRouteFile = $folder.'/Routes/RoutesToOverride.php';
 
-                if (!file_exists($overrideRouteFile)) {
+                if (!File::exists($overrideRouteFile)) {
                     continue;
                 }
 
