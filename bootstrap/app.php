@@ -1,12 +1,10 @@
 <?php
 
+use App\Http\Middleware\ControllerOverrideMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
-use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
-use App\Http\Middleware\FeatureScope;
-
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -16,9 +14,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias([
-            'feature' => EnsureFeaturesAreActive::class,
-            'feature-scope' => FeatureScope::class,
+        $middleware->web(append: [
+            ControllerOverrideMiddleware::class,
+        ]);
+
+        $middleware->api(append: [
+            ControllerOverrideMiddleware::class,
+        ]);
+
+        $middleware->priority([
+            ControllerOverrideMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
